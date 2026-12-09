@@ -93,8 +93,13 @@ apiClient.interceptors.response.use(
       }
     }
 
+    const apiErr = error.response?.data?.error;
+    const detailMsg = Array.isArray(apiErr?.details) && apiErr.details.length > 0
+      ? apiErr.details.map((d) => `${d.field}: ${d.message}`).join(', ')
+      : '';
     const friendlyMessage =
-      error.response?.data?.error?.message ||
+      detailMsg ||
+      apiErr?.message ||
       error.message ||
       'Unable to reach the TrustVault backend API';
 

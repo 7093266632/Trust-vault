@@ -97,7 +97,13 @@ const auditLogSchema = new mongoose.Schema(
   }
 );
 
-auditLogSchema.index({ sequenceNumber: 1 }, { unique: true });
+auditLogSchema.index(
+  { sequenceNumber: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { sequenceNumber: { $type: 'number' } },
+  }
+);
 auditLogSchema.index({ actorUserId: 1, timestamp: -1 });
 auditLogSchema.index({ documentId: 1, timestamp: -1 });
 auditLogSchema.index({ action: 1, timestamp: -1 });

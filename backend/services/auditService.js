@@ -168,17 +168,24 @@ export async function logAuditEvent({
           session.startTransaction();
         }
 
-        const latestQuery = AuditLog.findOne()
+        const latestQuery = AuditLog.findOne({
+          sequenceNumber: { $type: 'number' },
+          currentHash: { $type: 'string' },
+        })
           .sort({ sequenceNumber: -1 })
           .select('sequenceNumber currentHash')
           .lean();
         if (session) latestQuery.session(session);
         const latest = await latestQuery;
 
-        const sequenceNumber = latest ? latest.sequenceNumber + 1 : 1;
-        const previousHash = latest
-          ? latest.currentHash
-          : GENESIS_PREVIOUS_HASH;
+        const sequenceNumber =
+          latest && Number.isInteger(latest.sequenceNumber)
+            ? latest.sequenceNumber + 1
+            : 1;
+        const previousHash =
+          latest && typeof latest.currentHash === 'string' && latest.currentHash
+            ? latest.currentHash
+            : GENESIS_PREVIOUS_HASH;
 
         const currentHash = computeAuditHash({
           sequenceNumber,
@@ -245,7 +252,9 @@ export async function verifyAuditChain() {
     );
   }
 
-  const records = await AuditLog.find()
+  const records = await AuditLog.find({
+    sequenceNumber: { $type: 'number' },
+  })
     .sort({ sequenceNumber: 1 })
     .lean();
 
