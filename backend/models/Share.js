@@ -60,14 +60,13 @@ shareSchema.index(
 shareSchema.index({ recipient: 1, status: 1, createdAt: -1 });
 shareSchema.index({ owner: 1, status: 1, createdAt: -1 });
 
-shareSchema.pre('validate', function preventSelfShare(next) {
+shareSchema.pre('validate', function preventSelfShare() {
   if (this.owner && this.recipient && this.owner.equals(this.recipient)) {
-    return next(new Error('Document owner cannot share a document with themselves'));
+    throw new Error('Document owner cannot share a document with themselves');
   }
   if (this.status === 'revoked' && !this.revokedAt) {
     this.revokedAt = new Date();
   }
-  return next();
 });
 
 shareSchema.methods.toSafeObject = function toSafeObject() {

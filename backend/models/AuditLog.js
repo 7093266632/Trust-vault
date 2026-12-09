@@ -110,9 +110,9 @@ auditLogSchema.index({ action: 1, timestamp: -1 });
 auditLogSchema.index({ timestamp: -1 });
 
 // Append-only safeguard at the Mongoose layer: audit records must never be mutated or deleted via application APIs.
-function blockAuditMutation(next) {
-  return next(
-    new Error('AuditLog records are append-only and cannot be modified or deleted')
+function blockAuditMutation() {
+  throw new Error(
+    'AuditLog records are append-only and cannot be modified or deleted'
   );
 }
 
