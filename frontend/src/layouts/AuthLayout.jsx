@@ -1,11 +1,21 @@
 import { CheckCircle2, Lock, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import AnimatedTopDock from '../components/AnimatedTopDock';
 import BrandLogo from '../components/BrandLogo';
+import HaloBackground from '../components/HaloBackground';
+
+const AUTH_DOCK_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'Login', to: '/login' },
+  { label: 'Sign Up', to: '/signup' },
+  { label: 'Forgot Password', to: '/forgot-password' },
+];
 
 export default function AuthLayout({ title, subtitle, children }) {
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-slate-50">
-      <div className="hidden lg:flex flex-col justify-between bg-navy-950 p-12 text-white relative overflow-hidden">
+      <div className="hidden lg:flex flex-col justify-between tv-vault-hero-bg p-12 text-white relative overflow-hidden">
+        <HaloBackground intensity={0.85} />
         <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-purple-600/20 blur-3xl" />
 
@@ -51,6 +61,14 @@ export default function AuthLayout({ title, subtitle, children }) {
 
       <div className="flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-md">
+          <div className="mb-6 flex justify-center">
+            <AnimatedTopDock
+              items={AUTH_DOCK_ITEMS}
+              variant="light-glass"
+              className="!flex"
+            />
+          </div>
+
           <div className="mb-8 flex items-center justify-between lg:hidden">
             <Link to="/">
               <BrandLogo darkText />

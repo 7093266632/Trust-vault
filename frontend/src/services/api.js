@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD
+    ? 'https://trust-vault2.onrender.com/api'
+    : '/api');
 
 const STATE_CHANGING_METHODS = new Set(['post', 'put', 'patch', 'delete']);
 
@@ -97,11 +101,16 @@ apiClient.interceptors.response.use(
     const detailMsg = Array.isArray(apiErr?.details) && apiErr.details.length > 0
       ? apiErr.details.map((d) => `${d.field}: ${d.message}`).join(', ')
       : '';
-    const friendlyMessage =
-      detailMsg ||
-      apiErr?.message ||
-      error.message ||
-      'Unable to reach the TrustVault backend API';
+    const isDevProxyDown =
+      import.meta.env.DEV &&
+      error.response?.status >= 500 &&
+      !apiErr?.message;
+    const friendlyMessage = isDevProxyDown
+      ? 'Cannot reach the local backend API on port 5000. Run "npm run dev" in the backend folder and try again.'
+      : detailMsg ||
+        apiErr?.message ||
+        error.message ||
+        'Unable to reach the TrustVault backend API';
 
     return Promise.reject({
       ...error,

@@ -13,9 +13,19 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import AnimatedTopDock from '../components/AnimatedTopDock';
 import BrandLogo from '../components/BrandLogo';
 import ConnectionStatusBadge from '../components/ConnectionStatusBadge';
 import { useVault } from '../context/VaultContext';
+
+const DOCK_ITEMS = [
+  { label: 'Overview', to: '/dashboard' },
+  { label: 'Documents', to: '/documents' },
+  { label: 'Shared', to: '/shared-with-me' },
+  { label: 'Upload', to: '/upload' },
+  { label: 'Share', to: '/share' },
+  { label: 'Audit', to: '/audit-logs' },
+];
 
 const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
@@ -154,12 +164,12 @@ export default function DashboardLayout({ title, subtitle, children }) {
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+                className="inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-5 w-5" />
@@ -169,25 +179,27 @@ export default function DashboardLayout({ title, subtitle, children }) {
                   {title}
                 </h1>
                 {subtitle && (
-                  <p className="hidden truncate text-xs text-slate-500 sm:block">
+                  <p className="hidden max-w-xs truncate text-xs text-slate-500 sm:block">
                     {subtitle}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <AnimatedTopDock items={DOCK_ITEMS} variant="light-glass" />
+
+            <div className="flex shrink-0 items-center gap-2.5">
               <ConnectionStatusBadge compact />
 
               <Link
                 to="/settings"
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white py-1.5 pl-2 pr-3 transition hover:border-blue-300 hover:bg-slate-50"
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1.5 pl-2 pr-2.5 transition hover:border-blue-300 hover:bg-slate-50"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-xs font-bold text-white">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-xs font-bold text-white">
                   {initials}
                 </div>
                 <div className="hidden text-left sm:block">
-                  <p className="text-xs font-semibold text-navy-900 leading-tight">
+                  <p className="max-w-[110px] truncate text-xs font-semibold text-navy-900 leading-tight">
                     {user.name}
                   </p>
                   <p className="text-[11px] text-slate-500 leading-tight">

@@ -29,4 +29,12 @@
   .tv-input {
     @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20;
   }
+
+  .tv-vault-hero-bg {
+    background-color: #050814;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% 42%, rgba(124, 58, 237, 0.34), rgba(37, 99, 235, 0.14) 45%, transparent 75%),
+      radial-gradient(rgba(167, 139, 250, 0.22) 1.1px, transparent 1.1px);
+    background-size: 100% 100%, 10px 10px;
+  }
 }

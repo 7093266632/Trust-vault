@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { env } from '../config/env.js';
@@ -10,6 +11,8 @@ const __dirname = path.dirname(__filename);
 
 export const PRIVATE_STORAGE_ROOT = env.privateStorageDir
   ? path.resolve(env.privateStorageDir)
+  : process.env.VERCEL
+  ? path.join(os.tmpdir(), 'trustvault-uploads')
   : path.resolve(__dirname, '..', 'uploads', 'private');
 
 const SAFE_STORED_NAME_REGEX = /^[a-f0-9]{48}\.[a-z0-9]{2,5}$/;

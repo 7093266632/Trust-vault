@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatBytes, formatDateTime } from '../utils/formatters';
 import ConnectionStatusBadge from '../components/ConnectionStatusBadge';
+import HaloBackground from '../components/HaloBackground';
 import StatCard from '../components/StatCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateFeedback';
 import StatusBadge from '../components/StatusBadge';
@@ -57,8 +58,9 @@ export default function DashboardPage() {
       subtitle="Authenticated vault statistics and recent private uploads"
     >
       {/* Welcome Banner */}
-      <section className="rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-indigo-950 p-6 sm:p-8 text-white shadow-xl">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <section className="relative overflow-hidden rounded-3xl tv-vault-hero-bg p-6 sm:p-8 text-white shadow-xl border border-purple-500/20">
+        <HaloBackground intensity={0.75} />
+        <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-xs font-semibold text-blue-200">
               <Lock className="h-3.5 w-3.5" />

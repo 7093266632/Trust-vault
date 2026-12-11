@@ -16,19 +16,39 @@ export function createApp() {
 
   app.use(helmet());
 
+  const PRODUCTION_FRONTEND_ORIGINS = [
+    'https://trust-vault-oi7y.onrender.com',
+    'https://trust-vault-4yjf.vercel.app',
+    'https://trust-vault-frontend.vercel.app',
+    'https://trustvault-frontend.vercel.app',
+  ];
+
   const allowedOrigins = new Set(
     [
       ...env.clientUrls,
+      ...PRODUCTION_FRONTEND_ORIGINS,
       ...(env.nodeEnv !== 'production'
         ? ['http://localhost:5173', 'http://127.0.0.1:5173']
         : []),
     ].filter(Boolean)
   );
 
+  const isAllowedOrigin = (origin) => {
+    const normalized = origin.replace(/\/+$/, '');
+    if (allowedOrigins.has(normalized)) {
+      return true;
+    }
+    // Allow Vercel deployments & previews for TrustVault.
+    if (/^https:\/\/trust-?vault(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalized)) {
+      return true;
+    }
+    return false;
+  };
+
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || allowedOrigins.has(origin.replace(/\/+$/, ''))) {
+        if (!origin || isAllowedOrigin(origin)) {
           return callback(null, true);
         }
         return callback(new Error(`CORS origin not allowed: ${origin}`));

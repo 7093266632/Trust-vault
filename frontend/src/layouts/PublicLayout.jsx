@@ -1,6 +1,7 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import AnimatedTopDock from '../components/AnimatedTopDock';
 import BrandLogo from '../components/BrandLogo';
 import ConnectionStatusBadge from '../components/ConnectionStatusBadge';
 
@@ -22,27 +23,7 @@ export default function PublicLayout({ children }) {
             <BrandLogo />
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex">
-            {navLinks.map((item) =>
-              item.to ? (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className="text-sm font-medium text-slate-300 transition hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-sm font-medium text-slate-300 transition hover:text-white"
-                >
-                  {item.label}
-                </a>
-              )
-            )}
-          </nav>
+          <AnimatedTopDock items={navLinks} />
 
           <div className="hidden items-center gap-3 md:flex">
             <ConnectionStatusBadge compact />

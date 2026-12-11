@@ -150,6 +150,10 @@ npm test
 ### Production Build & Deployment
 See [DEPLOYMENT.md](DEPLOYMENT.md) for full Render/Railway/Vercel/Netlify setup, persistent disk mounting for `UPLOAD_DIR`, and HTTPS cross-origin cookie configuration.
 
+### Security Threat Model & AI Prompt Log
+- [THREATS.md](THREATS.md) — Threat model, trust boundaries, G1/G2/G4/G5 controls, and test-to-threat verification mapping.
+- [PROMPTS.md](PROMPTS.md) — Honest AI usage & manual verification log plus all 7 phase prompts.
+
 ---
 
 ## 10. Security Limitations

@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ConnectionStatusBadge from '../components/ConnectionStatusBadge';
+import HaloBackground from '../components/HaloBackground';
+import SecurityBentoGrid from '../components/SecurityBentoGrid';
 import PublicLayout from '../layouts/PublicLayout';
 
 const FEATURES = [
@@ -98,11 +100,10 @@ export default function LandingPage() {
   return (
     <PublicLayout>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-purple-600/20 blur-3xl" />
+      <section className="relative overflow-hidden tv-vault-hero-bg text-white">
+        <HaloBackground intensity={1} />
 
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-semibold text-blue-300">
@@ -284,6 +285,10 @@ export default function LandingPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="mt-14">
+            <SecurityBentoGrid />
           </div>
         </div>
       </section>
